@@ -47,11 +47,7 @@ pip install -r requirements.txt
 Paste a sample of your app's CLI or Streamlit output here so a reader can see what a generated plan looks like:
 
 ```
-# e.g.:
-# Daily plan for Biscuit (Golden Retriever):
-#   08:00 — Morning walk (30 min) [priority: high]
-#   09:00 — Feeding (10 min) [priority: high]
-#   ...
+
 ```
 
 ## 🧪 Testing PawPal+
@@ -76,19 +72,19 @@ Sample test output:
 
 | Feature | Method(s) | Notes |
 |---------|-----------|-------|
-| Task sorting | | e.g., by priority, duration |
-| Filtering | | e.g., skip tasks if time runs out |
-| Conflict handling | | e.g., overlapping time slots |
-| Recurring tasks | | e.g., daily vs. weekly |
+| Task sorting | `Scheduler.sort_tasks` | By priority (high first), then preferred time, then shortest duration |
+| Filtering | `Scheduler.filter_tasks`, `Scheduler.build_plan` | Filter tasks by pet or completion status; the plan skips tasks that don't fit the owner's available minutes |
+| Conflict handling | `Scheduler.detect_conflicts` | Flags overlapping time slots; the generated plan places tasks back to back so it doesn't create overlaps |
+| Recurring tasks | `Task.mark_complete` | Completing a daily or weekly task creates the next occurrence |
 
 ## 📸 Demo Walkthrough
 
 Describe your app in numbered steps so a reader can follow along without watching a video:
 
-1. <!-- Describe this step -->
-2. <!-- Describe this step -->
-3. <!-- Describe this step -->
-4. <!-- Describe this step -->
-5. <!-- Add more steps as needed -->
+1. Open the app with `python -m streamlit run app.py`.
+2. Enter your name and how many minutes you have available today.
+3. Add a pet by typing its name and choosing a species.
+4. Add tasks for the pet, choosing a duration, priority, and whether it repeats.
+5. Click **Generate schedule** to see the plan. Each task shows its time slot and why it was placed there, and tasks that didn't fit appear as skipped.
 
-**Screenshot or video** *(optional)*: <!-- Insert a screenshot or link to a demo video here -->
+**Screenshot or video** *(optional)*: <!-- -->
