@@ -1,6 +1,5 @@
 # PawPal+ UML Diagram
 
-```mermaid
 classDiagram
     class Task {
         +str title
@@ -38,7 +37,7 @@ classDiagram
         +Owner owner
         +sort_tasks(pairs) list
         +build_plan(day) tuple
-        +detect_conflicts(items) list$
+        +detect_conflicts(items) list
         +filter_tasks(pet_name, completed) list
     }
     Owner "1" --> "*" Pet : has
@@ -46,4 +45,3 @@ classDiagram
     Scheduler --> Owner : plans for
     Scheduler ..> ScheduledItem : creates
     ScheduledItem --> Task
-```
